@@ -1,0 +1,94 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+    --fixflow-primary: #398A6A;
+    --fixflow-mint: #8FC3BD;
+    --fixflow-light: #E8F3EF;
+    --fixflow-dark: #28694F;
+    --fixflow-background: #F6F9F7;
+}
+
+body {
+    background-color: var(--fixflow-background);
+    font-family: Arial, sans-serif;
+    color: #263A32;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #FFFFFF;
+    border-right: 1px solid #E4ECE8;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--fixflow-dark);
+}
+
+.brand span {
+    color: var(--fixflow-mint);
+}
+
+.nav-link-custom {
+    display: block;
+    text-decoration: none;
+    color: #53665D;
+    padding: 12px 14px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-link-custom:hover {
+    background: var(--fixflow-light);
+    color: var(--fixflow-dark);
+}
+
+.topbar {
+    min-height: 65px;
+}
+
+.dashboard-card {
+    background: #FFFFFF;
+    border: 1px solid #E6EEE9;
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+}
+
+.dashboard-card .metric {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--fixflow-dark);
+}
+
+.primary-action {
+    background: var(--fixflow-primary);
+    border-color: var(--fixflow-primary);
+    color: #FFFFFF;
+}
+
+.primary-action:hover {
+    background: var(--fixflow-dark);
+    border-color: var(--fixflow-dark);
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar {
+        width: 155px;
+        padding: 10px !important;
+    }
+
+    .container-fluid {
+        padding: 15px !important;
+    }
+}
