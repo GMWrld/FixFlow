@@ -1,4 +1,9 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* =========================================
+   FIXFLOW DESIGN VARIABLES
+========================================= */
 
 :root {
     --fixflow-primary: #398A6A;
@@ -8,47 +13,141 @@
     --fixflow-background: #F6F9F7;
 }
 
+/* =========================================
+   GENERAL STYLES
+========================================= */
+
 body {
     background-color: var(--fixflow-background);
     font-family: Arial, sans-serif;
     color: #263A32;
 }
 
+/* =========================================
+   SIDEBAR
+========================================= */
+
 .sidebar {
-    width: 250px;
+    width: 260px;
+    min-width: 260px;
     min-height: 100vh;
     background: #FFFFFF;
     border-right: 1px solid #E4ECE8;
+    transition: width 0.25s ease, min-width 0.25s ease;
+    overflow-x: hidden;
+    z-index: 1040;
 }
+
+.sidebar.collapsed {
+    width: 78px;
+    min-width: 78px;
+}
+
+.sidebar.collapsed .sidebar-text,
+.sidebar.collapsed .menu-heading,
+.sidebar.collapsed .user-details {
+    display: none;
+}
+
+.sidebar.collapsed .brand {
+    font-size: 0;
+}
+
+.sidebar.collapsed .brand span {
+    font-size: 27px;
+}
+
+.sidebar.collapsed .nav-link-custom {
+    justify-content: center;
+    padding: 13px 10px;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    margin: 0 auto;
+}
+
+/* =========================================
+   BRAND
+========================================= */
 
 .brand {
     font-size: 27px;
     font-weight: 700;
     color: var(--fixflow-dark);
+    white-space: nowrap;
+    text-decoration: none;
 }
 
 .brand span {
     color: var(--fixflow-mint);
 }
 
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
 .nav-link-custom {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 13px;
     text-decoration: none;
     color: #53665D;
     padding: 12px 14px;
     margin-bottom: 5px;
     border-radius: 8px;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
-.nav-link-custom:hover {
+.nav-link-custom i {
+    font-size: 19px;
+    min-width: 22px;
+    text-align: center;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
     background: var(--fixflow-light);
     color: var(--fixflow-dark);
+}
+
+.nav-link-custom.active {
+    font-weight: 600;
+}
+
+/* =========================================
+   SIDEBAR TOGGLE
+========================================= */
+
+.sidebar-toggle {
+    border: none;
+    background: transparent;
+    color: #53665D;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.sidebar-toggle:hover {
+    background: var(--fixflow-light);
+    color: var(--fixflow-dark);
+}
+
+/* =========================================
+   MAIN CONTENT AND TOPBAR
+========================================= */
+
+.main-content {
+    min-width: 0;
+    flex-grow: 1;
 }
 
 .topbar {
     min-height: 65px;
 }
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
 
 .dashboard-card {
     background: #FFFFFF;
@@ -64,6 +163,10 @@ body {
     color: var(--fixflow-dark);
 }
 
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
 .primary-action {
     background: var(--fixflow-primary);
     border-color: var(--fixflow-primary);
@@ -76,16 +179,64 @@ body {
     color: #FFFFFF;
 }
 
-@media (max-width: 768px) {
-    .sidebar {
-        width: 190px;
-    }
-}
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
-@media (max-width: 576px) {
+@media (max-width: 768px) {
+
     .sidebar {
-        width: 155px;
-        padding: 10px !important;
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 260px;
+        min-width: 260px;
+        height: 100vh;
+        min-height: 100vh;
+        transition: left 0.25s ease;
+    }
+
+    .sidebar.mobile-open {
+        left: 0;
+    }
+
+    .sidebar.collapsed {
+        width: 260px;
+        min-width: 260px;
+    }
+
+    .sidebar.collapsed .sidebar-text,
+    .sidebar.collapsed .menu-heading,
+    .sidebar.collapsed .user-details {
+        display: initial;
+    }
+
+    .sidebar.collapsed .brand {
+        font-size: 27px;
+    }
+
+    .sidebar.collapsed .brand span {
+        font-size: inherit;
+    }
+
+    .sidebar.collapsed .nav-link-custom {
+        justify-content: flex-start;
+    }
+
+    .sidebar.collapsed .sidebar-toggle {
+        margin: 0;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 1035;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
     }
 
     .container-fluid {
