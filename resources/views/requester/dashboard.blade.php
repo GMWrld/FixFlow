@@ -96,8 +96,11 @@
 
                         <tr>
                             <td class="fw-semibold">
+                            <a href="{{ route('requester.requests.show', $request->id) }}"
+                            class="text-decoration-none text-dark">
                                 {{ $request->title }}
-                            </td>
+                            </a>
+                        </td>
 
                             <td>
                                 {{ $request->property->name }}

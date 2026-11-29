@@ -140,91 +140,162 @@
 
     <div class="table-responsive">
 
-        <table class="table align-middle">
+        
+    <table class="table align-middle">
 
-            <thead>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Request</th>
+                <th>Property</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date Submitted</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @forelse($maintenanceRequests as $request)
+
                 <tr>
-                    <th>Reference</th>
-                    <th>Request</th>
-                    <th>Property</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                    <th>Date Submitted</th>
-                </tr>
-            </thead>
 
-            <tbody>
+                    <td>{{ $request->id }}</td>
 
-                @forelse($maintenanceRequests as $request)
-
-                    <tr>
-
-                        <td>{{ $request->id }}</td>
-
-                        <td class="fw-semibold">
+                    <td class="fw-semibold">
+                        <a href="{{ route('requester.requests.show', $request->id) }}"
+                        class="text-decoration-none text-dark">
                             {{ $request->title }}
-                        </td>
+                        </a>
+                    </td>
 
-                        <td>
-                            {{ $request->property->name }}
-                        </td>
+                    <td>
+                        {{ $request->property->name }}
+                    </td>
 
-                        <td>
-                            @php
-                                $priorityColors = [
-                                    'urgent' => 'danger',
-                                    'high' => 'warning',
-                                    'medium' => 'primary',
-                                    'low' => 'secondary',
-                                ];
-                            @endphp
+                    <td>
+                        @php
+                            $priorityColors = [
+                                'urgent' => 'danger',
+                                'high' => 'warning',
+                                'medium' => 'primary',
+                                'low' => 'secondary',
+                            ];
+                        @endphp
 
-                            <span class="badge bg-{{ $priorityColors[$request->priority] ?? 'secondary' }}-subtle text-{{ $priorityColors[$request->priority] ?? 'secondary' }}">
-                                {{ ucfirst($request->priority) }}
+                        <span class="badge bg-{{ $priorityColors[$request->priority] ?? 'secondary' }}-subtle text-{{ $priorityColors[$request->priority] ?? 'secondary' }}">
+                            {{ ucfirst($request->priority) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        @php
+                            $statusLabels = [
+                                'open' => 'Open',
+                                'in_progress' => 'In Progress',
+                                'resolved' => 'Resolved',
+                                'closed' => 'Closed',
+                            ];
+
+                            $statusColors = [
+                                'open' => 'primary',
+                                'in_progress' => 'warning',
+                                'resolved' => 'success',
+                                'closed' => 'secondary',
+                            ];
+                        @endphp
+
+                        <span class="badge bg-{{ $statusColors[$request->status] ?? 'secondary' }}-subtle text-{{ $statusColors[$request->status] ?? 'secondary' }}">
+                            {{ $statusLabels[$request->status] ?? ucfirst($request->status) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ $request->created_at->format('d M Y') }}
+                    </td>
+
+                    <td>
+                        @if ($request->status === 'resolved')
+
+                            <div class="d-flex flex-column gap-2">
+
+                                <form action="{{ route('requester.requests.confirm-resolution', $request->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure the maintenance issue has been fixed?');">
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <button type="submit" class="btn btn-success btn-sm text-nowrap">
+                                        <i class="bi bi-check-circle"></i>
+                                        Confirm Resolution
+                                    </button>
+                                </form>
+
+                                <details>
+                                    <summary class="btn btn-outline-danger btn-sm text-nowrap">
+                                        <i class="bi bi-exclamation-circle"></i>
+                                        Report Unresolved
+                                    </summary>
+
+                                    <form action="{{ route('requester.requests.reject-resolution', $request->id) }}"
+                                        method="POST"
+                                        class="mt-2">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <textarea name="resolution_feedback"
+                                                class="form-control form-control-sm mb-2"
+                                                rows="3"
+                                                minlength="10"
+                                                maxlength="2000"
+                                                required
+                                                placeholder="Please explain why the issue is still unresolved..."></textarea>
+
+                                        @error('resolution_feedback')
+                                            <div class="text-danger small mb-2">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Submit Feedback
+                                        </button>
+                                    </form>
+                                </details>
+
+                            </div>
+
+                        @elseif ($request->status === 'closed')
+
+                            <span class="text-success small">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Completed
                             </span>
-                        </td>
 
-                        <td>
-                            @php
-                                $statusLabels = [
-                                    'open' => 'Open',
-                                    'in_progress' => 'In Progress',
-                                    'resolved' => 'Resolved',
-                                    'closed' => 'Closed',
-                                ];
+                        @else
 
-                                $statusColors = [
-                                    'open' => 'primary',
-                                    'in_progress' => 'warning',
-                                    'resolved' => 'success',
-                                    'closed' => 'secondary',
-                                ];
-                            @endphp
+                            <span class="text-muted small">—</span>
 
-                            <span class="badge bg-{{ $statusColors[$request->status] ?? 'secondary' }}-subtle text-{{ $statusColors[$request->status] ?? 'secondary' }}">
-                                {{ $statusLabels[$request->status] ?? ucfirst($request->status) }}
-                            </span>
-                        </td>
+                        @endif
+                    </td>
 
-                        <td>
-                            {{ $request->created_at->format('d M Y') }}
-                        </td>
+                </tr>
 
-                    </tr>
+            @empty
 
-                @empty
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        No maintenance requests found.
+                    </td>
+                </tr>
 
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-4">
-                            No maintenance requests found.
-                        </td>
-                    </tr>
+            @endforelse
 
-                @endforelse
+        </tbody>
 
-            </tbody>
+    </table>
 
-        </table>
 
     </div>
 

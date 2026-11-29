@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Requester;
 use App\Http\Controllers\Controller;
 use App\Models\MaintenanceRequest;
 use Illuminate\Http\Request;
+use App\Models\RequestUpdate;
 
 class MaintenanceRequestController extends Controller
 {
@@ -37,7 +38,8 @@ class MaintenanceRequestController extends Controller
             ->where('properties.id', $validated['property_id'])
             ->firstOrFail();
 
-        MaintenanceRequest::create([
+        // Create the maintenance request.
+        $maintenanceRequest = MaintenanceRequest::create([
             'property_id' => $property->id,
             'requester_id' => auth()->id(),
             'title' => $validated['title'],
@@ -45,6 +47,13 @@ class MaintenanceRequestController extends Controller
             'priority' => $validated['priority'],
             'status' => 'open',
         ]);
+
+        // Record the initial submission activity.
+        RequestUpdate::record(
+            $maintenanceRequest,
+            'submitted',
+            'Requester submitted a new maintenance request.'
+        );
 
         return redirect()
             ->route('requester.dashboard')

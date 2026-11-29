@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,13 +71,13 @@
                 <span class="sidebar-text">Maintenance Requests</span>
             </a>
 
-            {{-- Overdue Monitoring will be implemented later --}}
-            <span class="nav-link-custom text-muted opacity-50"
-                  title="Coming soon"
-                  style="cursor: not-allowed;">
+            <a href="{{ route('manager.overdue-monitoring.index') }}"
+               class="nav-link-custom {{ request()->routeIs('manager.overdue-monitoring.index.*') ? 'active' : '' }}"
+               title="Overdue Monitoring">
                 <i class="bi bi-clock-history"></i>
                 <span class="sidebar-text">Overdue Monitoring</span>
-            </span>
+            </a>
+            
 
         {{-- Requester Navigation --}}
         @else

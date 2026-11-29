@@ -112,7 +112,7 @@
                 @forelse($recentRequests as $request)
 
                     <tr>
-                        <td>#{{ $request->id }}</td>
+                        <td>{{ $request->id }}</td>
 
                         <td class="fw-semibold">
                             {{ $request->title }}

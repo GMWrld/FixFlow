@@ -107,6 +107,7 @@
                                 <th>REQUESTER</th>
                                 <th>PRIORITY</th>
                                 <th>STATUS</th>
+                                <th>RESPONSE SLA</th>
                                 <th>DATE SUBMITTED</th>
                                 <th>ACTION</th>
                             </tr>
@@ -164,6 +165,40 @@
                                         <span class="badge bg-{{ $statusColors[$request->status] ?? 'secondary' }}-subtle text-{{ $statusColors[$request->status] ?? 'secondary' }}">
                                             {{ $statusLabels[$request->status] ?? ucfirst($request->status) }}
                                         </span>
+                                    </td>
+
+                                    <td>
+                                        @if($request->response_overdue)
+                                            @php
+                                                $overdueHours = intdiv($request->response_overdue_minutes, 60);
+                                                $overdueMinutes = $request->response_overdue_minutes % 60;
+                                            @endphp
+
+                                            <span class="badge bg-danger-subtle text-danger">
+                                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                                Overdue
+                                            </span>
+
+                                            <div class="small text-danger mt-1">
+                                                {{ $overdueHours }}h {{ $overdueMinutes }}m late
+                                            </div>
+
+                                        @elseif($request->first_response_at)
+                                            <span class="badge bg-success-subtle text-success">
+                                                <i class="bi bi-check-circle me-1"></i>
+                                                Responded
+                                            </span>
+
+                                        @elseif($request->status === 'closed')
+                                            <span class="badge bg-secondary-subtle text-secondary">
+                                                Closed
+                                            </span>
+
+                                        @else
+                                            <span class="badge bg-success-subtle text-success">
+                                                Within SLA
+                                            </span>
+                                        @endif
                                     </td>
 
                                     <td>

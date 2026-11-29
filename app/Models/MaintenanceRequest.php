@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MaintenanceRequest extends Model
 {
@@ -16,6 +17,10 @@ class MaintenanceRequest extends Model
         'status',
         'first_response_at',
         'resolved_at',
+        'closed_at',
+        'requester_confirmed_at',
+        'resolution_rejected_at',
+        'resolution_feedback',
     ];
 
     protected function casts(): array
@@ -23,6 +28,9 @@ class MaintenanceRequest extends Model
         return [
             'first_response_at' => 'datetime',
             'resolved_at' => 'datetime',
+            'closed_at' => 'datetime',
+            'requester_confirmed_at' => 'datetime',
+            'resolution_rejected_at' => 'datetime', 
         ];
     }
 
@@ -34,5 +42,11 @@ class MaintenanceRequest extends Model
     public function requester(): BelongsTo
     {
         return $this->belongsTo(User::class, 'requester_id');
+    }
+
+    public function updates(): HasMany
+    {
+        return $this->hasMany(RequestUpdate::class)
+            ->latest();
     }
 }

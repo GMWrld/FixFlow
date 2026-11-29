@@ -11,6 +11,7 @@ use App\Http\Controllers\Requester\DashboardController;
 use App\Http\Controllers\Manager\MaintenanceRequestController as ManagerMaintenanceRequestController;
 use App\Http\Controllers\Manager\DashboardController as ManagerDashboardController;
 use App\Http\Controllers\Requester\MyMaintenanceRequestController;
+use App\Http\Controllers\Manager\OverdueMonitoringController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -66,6 +67,24 @@ Route::middleware(['auth', 'role:manager'])
 
         Route::get('/maintenance-requests/{maintenanceRequest}', [ManagerMaintenanceRequestController::class, 'show'])
             ->name('maintenance-requests.show');
+        
+        Route::patch('/maintenance-requests/{maintenanceRequest}/acknowledge', [
+                ManagerMaintenanceRequestController::class,
+                'acknowledge'
+            ])->name('maintenance-requests.acknowledge');
+
+        Route::patch('/maintenance-requests/{maintenanceRequest}/start-work', [
+                ManagerMaintenanceRequestController::class,
+                'startWork'
+            ])->name('maintenance-requests.start-work');
+
+        Route::patch('/maintenance-requests/{maintenanceRequest}/resolve', [
+                ManagerMaintenanceRequestController::class,
+                'resolve'
+            ])->name('maintenance-requests.resolve');
+
+        Route::get('/overdue-monitoring', [OverdueMonitoringController::class, 'index'])
+            ->name('overdue-monitoring.index');
 
 });
 
@@ -88,5 +107,20 @@ Route::middleware(['auth', 'role:requester'])->group(function () {
         MyMaintenanceRequestController::class,
         'index'
     ])->name('requester.requests.index');
+
+    Route::patch('/requester/maintenance-requests/{maintenanceRequest}/confirm-resolution', [
+        MyMaintenanceRequestController::class,
+        'confirmResolution'
+    ])->name('requester.requests.confirm-resolution');
+
+    Route::patch('/requester/maintenance-requests/{maintenanceRequest}/reject-resolution', [
+        MyMaintenanceRequestController::class,
+        'rejectResolution'
+    ])->name('requester.requests.reject-resolution');
+
+    Route::get('/requester/my-requests/{maintenanceRequest}', [
+        MyMaintenanceRequestController::class,
+        'show'
+    ])->name('requester.requests.show');
 
 });
