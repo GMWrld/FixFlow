@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,6 +15,7 @@ use App\Http\Controllers\Manager\OverdueMonitoringController;
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
 
 Route::middleware('guest')->group(function () {
 
